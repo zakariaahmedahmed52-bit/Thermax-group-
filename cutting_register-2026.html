@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buyer Wise Cutting Register</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    margin:20px;
+}
+
+.container{
+    background:white;
+    padding:15px;
+    border:2px solid #000;
+}
+
+h2,h4{
+    text-align:center;
+    margin:3px;
+}
+
+/* Header */
+.header{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+    font-size:13px;
+}
+
+.header div{
+    width:33%;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+}
+
+th,td{
+    border:1px solid #000;
+    padding:4px;
+    text-align:center;
+}
+
+th{
+    background:#ddd;
+}
+
+/* Colors */
+.green{background:#92d050;}
+.yellow{background:#ffff00;}
+.gray{background:#e6e6e6;}
+.red{background:#ff3333;color:white;font-weight:bold;}
+
+input{
+    width:100%;
+    border:none;
+    text-align:center;
+    background:transparent;
+}
+
+/* Print */
+@media print{
+    body{background:white;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>THERMAX GROUP LTD.</h2>
+<h4>BUYER WISE CUTTING REGISTER</h4>
+<h4>Karardi, Shibpur, Narsingdi</h4>
+
+<div class="header">
+
+<div>
+Booking Con: <input><br>
+Cutting Con: <input>
+</div>
+
+<div>
+Order No: <input><br>
+Style No: <input>
+</div>
+
+<div>
+PO No: <input><br>
+Colour: <input>
+</div>
+
+</div>
+
+<h4>slylel name</h4>
+
+<br>
+
+<table id="cutTable">
+
+<tr>
+<th>Date</th>
+<th>Cut Qty</th>
+<th>Batch</th>
+<th>Fabric Kg</th>
+<th>Dia</th>
+<th>GSM</th>
+<th>Marker</th>
+<th>Wastage</th>
+<th>Efficiency</th>
+<th>Sup</th>
+
+<th>XXS</th>
+<th>XS</th>
+<th>S</th>
+<th>M</th>
+<th>L</th>
+<th>XL</th>
+<th>XXL</th>
+<th>3XL</th>
+
+<th>Total</th>
+<th>Remarks</th>
+</tr>
+
+<!-- OR.QTY -->
+<tr class="green">
+<td colspan="10"><b>OR.QTY</b></td>
+<td><input></td><td><input></td><td><input></td><td><input></td>
+<td><input></td><td><input></td><td><input></td><td><input></td>
+<td id="orTotal">0</td>
+<td></td>
+</tr>
+
+<!-- 3% -->
+<tr class="green">
+<td colspan="10"><b>3%</b></td>
+<td><input></td><td><input></td><td><input></td><td><input></td>
+<td><input></td><td><input></td><td><input></td><td><input></td>
+<td id="perTotal">0</td>
+<td></td>
+</tr>
+
+<!-- Data Rows -->
+<script>
+for(let i=0;i<20;i++){
+document.write(`
+<tr class="yellow">
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+
+<td><input oninput="calc()"></td>
+<td><input oninput="calc()"></td>
+<td><input oninput="calc()"></td>
+<td><input oninput="calc()"></td>
+<td><input oninput="calc()"></td>
+<td><input oninput="calc()"></td>
+<td><input oninput="calc()"></td>
+<td><input oninput="calc()"></td>
+
+<td class="rowTotal">0</td>
+<td><input></td>
+</tr>
+`);
+}
+</script>
+
+<!-- Balance -->
+<tr class="red">
+<td colspan="10"><b>3% BALANCE</b></td>
+
+<td id="b1">0</td>
+<td id="b2">0</td>
+<td id="b3">0</td>
+<td id="b4">0</td>
+<td id="b5">0</td>
+<td id="b6">0</td>
+<td id="b7">0</td>
+<td id="b8">0</td>
+
+<td id="bTotal">0</td>
+<td></td>
+</tr>
+
+</table>
+<br>
+
+<h4>SIZE WISE SUMMARY REPORT</h4>
+
+<table>
+
+<tr class="gray">
+<th>Size</th>
+<th>OR.QTY</th>
+<th>3%</th>
+<th>Total Target</th>
+<th>Cutting</th>
+<th>Balance</th>
+</tr>
+
+<tr>
+<td>XXS</td>
+<td id="s_or1">0</td>
+<td id="s_per1">0</td>
+<td id="s_target1">0</td>
+<td id="s_cut1">0</td>
+<td id="s_bal1">0</td>
+</tr>
+
+<tr>
+<td>XS</td>
+<td id="s_or2">0</td>
+<td id="s_per2">0</td>
+<td id="s_target2">0</td>
+<td id="s_cut2">0</td>
+<td id="s_bal2">0</td>
+</tr>
+
+<tr>
+<td>S</td>
+<td id="s_or3">0</td>
+<td id="s_per3">0</td>
+<td id="s_target3">0</td>
+<td id="s_cut3">0</td>
+<td id="s_bal3">0</td>
+</tr>
+
+<tr>
+<td>M</td>
+<td id="s_or4">0</td>
+<td id="s_per4">0</td>
+<td id="s_target4">0</td>
+<td id="s_cut4">0</td>
+<td id="s_bal4">0</td>
+</tr>
+
+<tr>
+<td>L</td>
+<td id="s_or5">0</td>
+<td id="s_per5">0</td>
+<td id="s_target5">0</td>
+<td id="s_cut5">0</td>
+<td id="s_bal5">0</td>
+</tr>
+
+<tr>
+<td>XL</td>
+<td id="s_or6">0</td>
+<td id="s_per6">0</td>
+<td id="s_target6">0</td>
+<td id="s_cut6">0</td>
+<td id="s_bal6">0</td>
+</tr>
+
+<tr>
+<td>XXL</td>
+<td id="s_or7">0</td>
+<td id="s_per7">0</td>
+<td id="s_target7">0</td>
+<td id="s_cut7">0</td>
+<td id="s_bal7">0</td>
+</tr>
+
+<tr>
+<td>3XL</td>
+<td id="s_or8">0</td>
+<td id="s_per8">0</td>
+<td id="s_target8">0</td>
+<td id="s_cut8">0</td>
+<td id="s_bal8">0</td>
+</tr>
+
+<tr class="green">
+<td><b>GRAND TOTAL</b></td>
+<td id="g_or">0</td>
+<td id="g_per">0</td>
+<td id="g_target">0</td>
+<td id="g_cut">0</td>
+<td id="g_bal">0</td>
+</tr>
+
+</table>
+<?php include 'db.php'; ?>
+
+<table border="1" cellpadding="5">
+<tr>
+<th>ID</th>
+<th>Order</th>
+<th>Style</th>
+<th>Colour</th>
+<th>Total Qty</th>
+<th>Date</th>
+</tr>
+
+<?php
+$result = $conn->query("SELECT * FROM cutting_register ORDER BY id DESC");
+
+while($row = $result->fetch_assoc()){
+?>
+
+<tr>
+<td><?php echo $row['id']; ?></td>
+<td><?php echo $row['order_no']; ?></td>
+<td><?php echo $row['style_no']; ?></td>
+<td><?php echo $row['colour']; ?></td>
+<td><?php echo $row['total_qty']; ?></td>
+<td><?php echo $row['entry_date']; ?></td>
+</tr>
+
+<?php } ?>
+
+</table>
+
+</div>
+
+
+<script>
+function calc(){
+
+let rows = document.querySelectorAll(".yellow");
+
+let sizeTotal = [0,0,0,0,0,0,0,0];
+let grandTotal = 0;
+
+rows.forEach(row => {
+
+    let inputs = row.querySelectorAll("td input");
+    let rowSum = 0;
+
+    for(let i = 10; i < 18; i++){
+
+        let val = parseInt(inputs[i].value) || 0;
+
+        rowSum += val;
+        sizeTotal[i-10] += val;
+    }
+
+    row.querySelector(".rowTotal").innerText = rowSum;
+    grandTotal += rowSum;
+});
+
+// OR & 3%
+let orInputs = document.querySelectorAll("tr.green:nth-of-type(1) td input");
+let perInputs = document.querySelectorAll("tr.green:nth-of-type(2) td input");
+
+let g_or=0, g_per=0, g_target=0, g_bal=0;
+
+for(let i=0;i<8;i++){
+
+    let orVal = parseInt(orInputs[i]?.value) || 0;
+    let perVal = parseInt(perInputs[i]?.value) || 0;
+
+    let target = orVal + perVal;
+    let bal = target - sizeTotal[i];
+
+    // Update summary
+    document.getElementById("s_or"+(i+1)).innerText = orVal;
+    document.getElementById("s_per"+(i+1)).innerText = perVal;
+    document.getElementById("s_target"+(i+1)).innerText = target;
+    document.getElementById("s_cut"+(i+1)).innerText = sizeTotal[i];
+    document.getElementById("s_bal"+(i+1)).innerText = bal;
+
+    // Update red balance row
+    document.getElementById("b"+(i+1)).innerText = bal;
+
+    g_or += orVal;
+    g_per += perVal;
+    g_target += target;
+    g_bal += bal;
+}
+
+document.getElementById("bTotal").innerText = g_bal;
+
+// Grand row
+document.getElementById("g_or").innerText = g_or;
+document.getElementById("g_per").innerText = g_per;
+document.getElementById("g_target").innerText = g_target;
+document.getElementById("g_cut").innerText = grandTotal;
+document.getElementById("g_bal").innerText = g_bal;
+
+}
+</script>
+
+
+<?php include 'db.php'; ?>
+
+<?php
+if(isset($_POST['save'])){
+
+$order = $_POST['order_no'];
+$style = $_POST['style_no'];
+$po = $_POST['po_no'];
+$colour = $_POST['colour'];
+$booking = $_POST['booking_con'];
+$cutting = $_POST['cutting_con'];
+
+$xxs = $_POST['xxs'];
+$xs  = $_POST['xs'];
+$s   = $_POST['s'];
+$m   = $_POST['m'];
+$l   = $_POST['l'];
+$xl  = $_POST['xl'];
+$xxl = $_POST['xxl'];
+$x3l = $_POST['x3l'];
+
+$total = $xxs+$xs+$s+$m+$l+$xl+$xxl+$x3l;
+
+$sql = "INSERT INTO cutting_register
+(order_no,style_no,po_no,colour,booking_con,cutting_con,
+size_xxs,size_xs,size_s,size_m,size_l,size_xl,size_xxl,size_3xl,total_qty,entry_date)
+VALUES
+('$order','$style','$po','$colour','$booking','$cutting',
+'$xxs','$xs','$s','$m','$l','$xl','$xxl','$x3l','$total',CURDATE())";
+
+$conn->query($sql);
+echo "<script>alert('Data Saved Successfully');</script>";
+}
+?>
+ 
+<form method="POST">
+
+Order No: <input type="text" name="order_no"><br><br>
+Style No: <input type="text" name="style_no"><br><br>
+PO No: <input type="text" name="po_no"><br><br>
+Colour: <input type="text" name="colour"><br><br>
+
+Booking Con: <input type="text" name="booking_con"><br><br>
+Cutting Con: <input type="text" name="cutting_con"><br><br>
+
+<h3>Size Wise Quantity</h3>
+
+XXS: <input type="number" name="xxs"><br>
+XS: <input type="number" name="xs"><br>
+S: <input type="number" name="s"><br>
+M: <input type="number" name="m"><br>
+L: <input type="number" name="l"><br>
+XL: <input type="number" name="xl"><br>
+XXL: <input type="number" name="xxl"><br>
+3XL: <input type="number" name="x3l"><br><br>
+
+<button type="submit" name="save">SAVE DATA</button>
+
+</form>
+
+
+</body>
+</html>
